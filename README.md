@@ -10,6 +10,10 @@ python3 -m http.server 8641 --directory site
 
 Sonra http://localhost:8641 adresini aç. (Dosyaya çift tıklamak yetmez; tarayıcı modülleri `file://` üzerinden yüklemez.)
 
+## Yayın
+
+`Dockerfile` siteyi nginx ile 80 portundan sunar. Dokploy'da derleme türü `dockerfile`, port `80`.
+
 ## Yapı
 
 - `site/js/astro.js` konum hesabı (ekrandan bağımsız)
