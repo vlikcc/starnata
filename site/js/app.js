@@ -181,7 +181,7 @@ $('save').onclick = async () => {
   g.fillStyle = '#060b13'; g.fillRect(0, 0, c.width, c.height); g.drawImage($('sky'), 0, 0); g.drawImage($('labels'), 0, 0, W, H); sky.sel = sel; g.fillStyle = '#eaf0f4'; g.textAlign = 'center'; const F = '"Ysabeau Office", sans-serif';
   const fit = (t, w, s, y) => { while (s > 8) { g.font = `${w} ${s}px ${F}`; if (g.measureText(t).width < W * 0.92) break; s *= 0.94; } g.fillText(t, W / 2, H + y * k); };
   fit(fmt(now(), { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }) + ', ' + fmt(now(), hm), 300, 46 * k, 70); g.fillStyle = '#afbecb'; fit($('h-place').textContent, 400, 22 * k, 112); g.fillStyle = '#f3aca2'; fit('Starnata', 500, 20 * k, 150);
-  const b = $('save'); c.toBlob(async (blob) => { try { await saver(blob, `starnata-${birth.date.toISOString().slice(0, 10)}.png`); b.textContent = 'Kaydedildi'; } catch { b.textContent = 'Kaydedilmedi'; } setTimeout(() => (b.textContent = 'Görüntüyü kaydet'), 2500); }, 'image/png');
+  const b = $('save'); b.textContent = 'Hazırlanıyor'; c.toBlob(async (blob) => { try { await saver(blob, `starnata-${new Intl.DateTimeFormat('en-CA', { timeZone: birth.place.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now())}.png`); b.textContent = 'Kaydedildi'; } catch { b.textContent = 'Kaydedilmedi'; } setTimeout(() => (b.textContent = 'Görüntüyü kaydet'), 2500); }, 'image/png');
 };
 
 // ---------- yükleme: gerçek ilerlemeyi göster
