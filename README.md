@@ -12,7 +12,7 @@ Sonra http://localhost:8641 adresini aç. (Dosyaya çift tıklamak yetmez; taray
 
 ## Yayın
 
-`Dockerfile` siteyi nginx ile 80 portundan sunar. Dokploy'da derleme türü `dockerfile`, port `80`.
+`Dockerfile` siteyi nginx ile 80 portundan sunar. Dokploy'da derleme türü `dockerfile`, port `80`. Dokploy bu depoya bağlıdır: `main` dalına gönderilen her commit https://starnata.velikececi.com adresinde kendiliğinden yayınlanır.
 
 ## Yapı
 
