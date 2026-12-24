@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Starnata: Doğduğun gecenin gökyüzü</title>
+<meta name="claude:search" content="Starnata. Doğum tarihini, saatini ve yerini girince o anın gökyüzünü gerçek yıldız ve gezegen konumlarıyla üç boyutlu gösteren etkileşimli yıldız haritası. Yerden gökyüzüne bakılır, gök küresi dışarıdan döndürülür, zaman ileri geri sarılır, gezegenlere yakınlaşılır. Koyu gece manzarası, göl, Samanyolu. Doğum haritası, planetaryum, star map, birth sky.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Doğduğun anın gökyüzünü gerçek yıldız ve gezegen konumlarıyla üç boyutlu gör.">
+<meta property="og:site_name" content="Starnata">
+<meta property="og:title" content="Starnata: Doğduğun gecenin gökyüzü">
+<meta property="og:description" content="Doğduğun anın gökyüzünü gerçek yıldız ve gezegen konumlarıyla üç boyutlu gör.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau+Office:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="intro">
+<canvas id="sky" tabindex="0" role="img" aria-label="Üç boyutlu gökyüzü. Sürükleyerek etrafına bak, tekerlekle yakınlaş, ok tuşlarıyla dön."></canvas>
+<canvas id="labels" aria-hidden="true"></canvas>
+
+<main id="intro">
+  <h1>Starnata</h1>
+  <p class="tag">Doğduğun gecenin gökyüzü</p>
+  <p class="lead">Tarihi, saati ve yeri gir. O an başının üstünde hangi yıldızlar ve gezegenler varsa, gerçek yerlerinde göreceksin.</p>
+  <form id="form" novalidate>
+    <fieldset class="date">
+      <legend>Doğum tarihi</legend>
+      <input id="f-day" inputmode="numeric" maxlength="2" placeholder="Gün" aria-label="Gün" autocomplete="bday-day">
+      <select id="f-month" aria-label="Ay" autocomplete="bday-month"></select>
+      <input id="f-year" inputmode="numeric" maxlength="4" placeholder="Yıl" aria-label="Yıl" autocomplete="bday-year">
+    </fieldset>
+    <div class="time">
+      <label for="f-time">Doğum saati</label>
+      <input id="f-time" type="time" value="22:00">
+      <label class="check"><input id="f-unknown" type="checkbox"> Saatimi bilmiyorum</label>
+    </div>
+    <div class="place">
+      <label for="f-place">Doğum yeri</label>
+      <input id="f-place" type="text" role="combobox" aria-expanded="false" aria-controls="places" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Şehir ya da ilçe">
+      <ul id="places" role="listbox" hidden></ul>
+      <button type="button" class="link" id="coords-toggle">Enlem ve boylamla gir</button>
+      <div id="coords" hidden>
+        <input id="f-lat" inputmode="decimal" placeholder="Enlem, 41.01" aria-label="Enlem">
+        <input id="f-lon" inputmode="decimal" placeholder="Boylam, 28.95" aria-label="Boylam">
+      </div>
+    </div>
+    <button id="go" type="submit" disabled>Yükleniyor</button>
+    <p id="err" role="alert"></p>
+  </form>
+  <p class="fine"><span id="backdrop"></span> Girdiğin bilgiler tarayıcından çıkmaz. <button type="button" class="link about-open">Veriler ve kaynaklar</button></p>
+</main>
+
+<header id="head" hidden>
+  <div><h2 id="h-date"></h2><p id="h-place"></p><button type="button" id="h-bright" class="link"></button></div>
+  <div class="acts"><button type="button" id="edit">Yeni tarih</button><button type="button" id="save">Görüntüyü kaydet</button></div>
+</header>
+
+<p id="note" role="status" hidden><span></span><button type="button" id="to-night" class="link">O geceye git</button></p>
+
+<aside id="side" hidden aria-label="O anın özeti">
+  <button type="button" id="side-toggle" aria-expanded="true">O an gökyüzünde</button>
+  <div id="side-body"></div>
+</aside>
+
+<section id="card" hidden aria-live="polite"></section>
+
+<footer id="dock" hidden>
+  <div class="row">
+    <div class="seg" role="radiogroup" aria-label="Görünüm">
+      <button type="button" role="radio" data-mode="sky" aria-checked="true">Yerden bak</button>
+      <button type="button" role="radio" data-mode="globe" aria-checked="false">Gök küresi</button>
+      <button type="button" role="radio" data-mode="depth" aria-checked="false">Gerçek uzaklıklar</button>
+    </div>
+    <div class="layers" role="group" aria-label="Katmanlar">
+      <button type="button" data-layer="lines" aria-pressed="true">Takımyıldızlar</button>
+      <button type="button" data-layer="names" aria-pressed="true">İsimler</button>
+      <button type="button" data-layer="ground" aria-pressed="true">Zemin</button>
+      <button type="button" data-layer="day" aria-pressed="false">Gün ışığı</button>
+    </div>
+  </div>
+  <div class="row time-row">
+    <button type="button" id="play" aria-pressed="false">Zamanı akıt</button>
+    <div class="slide"><input id="t" type="range" min="-720" max="720" step="1" value="0" aria-label="Doğum anına göre zaman"><i></i></div>
+    <output id="t-out" for="t"></output>
+    <button type="button" id="reset" disabled>Doğum anı</button>
+  </div>
+</footer>
+
+<dialog id="about" aria-labelledby="about-h">
+  <h2 id="about-h">Veriler ve kaynaklar</h2>
+  <p>Yıldızların yerleri Hipparcos uydusunun ölçümlerinden gelir. Harita, seçilen yer ve an için dünyanın dönüşünü, eksen kaymasını, yıldızların kendi hareketini ve atmosferin ışığı kırmasını hesaba katar.</p>
+  <p>Konumlar NASA JPL Horizons ve ABD Deniz Gözlemevi verileriyle 1935–2021 arasından beş yer ve tarihte karşılaştırıldı. En büyük fark 0,65 yay dakikası çıktı; Ay’ın görünen çapı bunun yaklaşık 48 katıdır.</p>
+  <h3>Gerçek olan ve temsilî olan</h3>
+  <p>Yıldızlar, gezegenler, Ay’ın evresi ve yüzü, Jüpiter’in uyduları, Samanyolu, alacakaranlık renkleri gerçek veriye ya da fiziğe dayanır. Göl, tepeler, kayan yıldızlar ve gezegenlerin yüzey desenleri temsilîdir. “Gerçek uzaklıklar” görünümünde uzaklıklar logaritmik ölçeklidir. Hava durumu bilinmediği için gökyüzü hep açıktır.</p>
+  <h3>Kaynaklar</h3>
+  <ul>
+    <li>41.487 yıldız: <a href="https://github.com/astronexus/HYG-Database">HYG 4.1</a>, CC BY-SA 4.0. Küçültülmüş hâli de aynı lisansladır.</li>
+    <li>Samanyolu ve Ay yüzeyi: <a href="https://svs.gsfc.nasa.gov/4851">NASA Goddard Bilimsel Görselleştirme Stüdyosu</a>, Gaia ve LRO verileri</li>
+    <li>Şehirler, ilçeler ve saat dilimleri: <a href="https://www.geonames.org">GeoNames</a>, CC BY 4.0. Adlar Türkçeleştirildi, eksik ilçeler eklendi.</li>
+    <li>Takımyıldız çizgileri: <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a>, BSD</li>
+    <li>Gezegen hesabı: <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a>, MIT. 3B çizim: <a href="https://threejs.org">three.js</a>, MIT</li>
+  </ul>
+  <button type="button" id="about-close">Kapat</button>
+</dialog>
+
+<script src="vendor/astronomy.browser.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
