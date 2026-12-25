@@ -9,8 +9,6 @@
 <meta property="og:site_name" content="Starnata">
 <meta property="og:title" content="Starnata: Doğduğun gecenin gökyüzü">
 <meta property="og:description" content="Doğduğun anın gökyüzünü gerçek yıldız ve gezegen konumlarıyla üç boyutlu gör.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau+Office:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="intro">
@@ -46,7 +44,7 @@
     <button id="go" type="submit" disabled>Yükleniyor</button>
     <p id="err" role="alert"></p>
   </form>
-  <p class="fine"><span id="backdrop"></span> Girdiğin bilgiler tarayıcından çıkmaz. <button type="button" class="link about-open">Veriler ve kaynaklar</button></p>
+  <p class="fine"><span id="backdrop"></span> Girdiğin bilgiler tarayıcından çıkmaz. <button type="button" class="link privacy-open">Gizlilik</button> <button type="button" class="link about-open">Veriler ve kaynaklar</button></p>
 </main>
 
 <header id="head" hidden>
@@ -98,8 +96,23 @@
     <li>Şehirler, ilçeler ve saat dilimleri: <a href="https://www.geonames.org">GeoNames</a>, CC BY 4.0. Adlar Türkçeleştirildi, eksik ilçeler eklendi.</li>
     <li>Takımyıldız çizgileri: <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a>, BSD</li>
     <li>Gezegen hesabı: <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a>, MIT. 3B çizim: <a href="https://threejs.org">three.js</a>, MIT</li>
+    <li>Yazı tipi: <a href="https://github.com/CatharsisFonts/Ysabeau">Ysabeau Office</a>, SIL OFL 1.1</li>
   </ul>
   <button type="button" id="about-close">Kapat</button>
+</dialog>
+
+<dialog id="privacy" aria-labelledby="privacy-h">
+  <h2 id="privacy-h">Gizlilik</h2>
+  <p>Starnata’yı <a href="https://velikececi.com">Veli Keçeci</a> yayınlıyor; 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) bakımından veri sorumlusu da odur.</p>
+  <h3>Girdiğin doğum bilgileri</h3>
+  <p>Tarih, saat ve yer sunucuya gönderilmez. Gökyüzü kendi tarayıcında hesaplanır, kaydettiğin görüntü de orada oluşur. Son girdiğin bilgiler, form bir dahaki sefere dolu gelsin diye yalnızca bu tarayıcıda saklanır. Silmek için tarayıcının ayarlarından bu sitenin verilerini temizleyebilirsin.</p>
+  <h3>IP adresin</h3>
+  <p>Siteyi açtığında IP adresin otomatik olarak sunucuya ulaşır, çünkü sayfa sana ancak böyle gönderilebilir. Yalnızca bunun için kullanılır; site onu kaydetmez, kimseyle paylaşmaz. Hukuki sebebi, siteyi sunabilmek için meşru menfaattir (KVKK m. 5/2-f).</p>
+  <h3>Çerezler ve başka siteler</h3>
+  <p>Üyelik, çerez, reklam ve ziyaretçi ölçümü yok. Yazı tipi, görseller ve yıldız verileri de bu sitenin kendi sunucusundan gelir.</p>
+  <h3>Hakların</h3>
+  <p>KVKK’nın 11. maddesine göre verilerinin işlenip işlenmediğini sorabilir, düzeltilmesini ya da silinmesini isteyebilirsin. Bunun için <a href="https://velikececi.com">velikececi.com</a> adresindeki iletişim bilgilerinden yaz.</p>
+  <button type="button" id="privacy-close">Kapat</button>
 </dialog>
 
 <script src="vendor/astronomy.browser.min.js"></script>

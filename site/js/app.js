@@ -170,8 +170,8 @@ $('reset').onclick = () => glide(0);
 function stopPlay() { if (playing) { playing = false; offset = Math.round(offset); refresh(); } $('play').setAttribute('aria-pressed', false); $('play').textContent = 'Zamanı akıt'; }
 $('play').onclick = () => { if (playing) return stopPlay(); if (offset >= 720) setTime(-720); playing = true; $('play').setAttribute('aria-pressed', true); $('play').textContent = 'Durdur'; };
 $('edit').onclick = () => { stopPlay(); select(null); document.body.className = 'intro'; for (const k of ['head', 'side', 'dock', 'note']) $(k).hidden = true; $('intro').hidden = false; setMode('sky'); sky.dimTo = 0.75; remember(); };
-document.querySelectorAll('.about-open').forEach((b) => (b.onclick = () => $('about').showModal())); $('about-close').onclick = () => $('about').close();
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && sky?.sel && !$('about').open) select(null); });
+for (const id of ['about', 'privacy']) { document.querySelectorAll(`.${id}-open`).forEach((b) => (b.onclick = () => $(id).showModal())); $(id + '-close').onclick = () => $(id).close(); }
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && sky?.sel && !document.querySelector('dialog[open]')) select(null); });
 
 // ---------- görüntü kaydetme
 let saver = window.claude?.use ? null : async (blob, filename) => { const a = el('a', { href: URL.createObjectURL(blob), download: filename }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
